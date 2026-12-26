@@ -1,0 +1,13 @@
+node_modules/
+.next/
+dist/
+coverage/
+test-results/
+playwright-report/
+.superpowers/
+*.tsbuildinfo
+next-env.d.ts
+# Environment files, including examples, backups and service-specific variants at any depth
+*.[eE][nN][vV]*
+.DS_Store
+apps/server/src/generated/

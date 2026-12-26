@@ -1,0 +1,103 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: 18px clamp(18px, 4vw, 40px) 28px;
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.head::after {
+  content: '';
+  height: 17px;
+  flex: 1;
+  order: -1;
+  background: repeating-linear-gradient(to bottom, var(--color-steel) 0 3px, transparent 3px 7px);
+}
+.wordmark {
+  order: -2;
+  padding: 0.1em 0.2em 0.1em 0;
+  font-family: var(--font-badge);
+  font-size: 34px;
+  line-height: 1.2;
+}
+.main {
+  flex: 1;
+  width: 100%;
+  padding-block: clamp(24px, 6vh, 64px) 48px;
+}
+.main[data-width='narrow'] {
+  max-width: 460px;
+  margin-inline: auto;
+}
+.sleeve {
+  display: none;
+}
+@media (min-width: 900px) {
+  .main[data-width='narrow'] {
+    position: relative;
+    max-width: none;
+    padding-left: 54%;
+    padding-right: 2%;
+    min-height: min(52vw, 560px);
+  }
+  .sleeve {
+    display: block;
+    position: absolute;
+    width: 46%;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%) rotate(-8deg);
+    filter: drop-shadow(0 16px 12px #06181970);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .record {
+      transition: transform 550ms var(--ease-mechanical);
+    }
+    .main:focus-within .record {
+      transform: translateX(46px);
+    }
+  }
+}
+.main[data-width='text'] {
+  max-width: 68ch;
+}
+.main h1 {
+  overflow-wrap: anywhere;
+  margin-bottom: 20px;
+  font-size: clamp(30px, 5vw, 44px);
+  font-weight: 600;
+  line-height: 1.1;
+}
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  padding-top: 16px;
+  border-top: 2px solid var(--color-enamel-lit);
+  color: var(--color-steel);
+  font-size: 16px;
+}
+.foot a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.foot p {
+  display: flex;
+  align-items: center;
+  margin-right: auto;
+}
+@media (max-width: 460px) {
+  .foot p {
+    flex-basis: 100%;
+  }
+}

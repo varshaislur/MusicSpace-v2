@@ -1,0 +1,163 @@
+/* The pitch sits where the video would be. */
+.pitch {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(12px, 2.6cqw, 26px);
+  min-height: 100%;
+  padding: clamp(18px, 4.5cqw, 48px);
+  background: var(--color-enamel-deep);
+}
+.pitch h2 {
+  font-size: clamp(30px, 6.4cqw, 68px);
+  font-weight: 600;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.pitch > p {
+  max-width: 46ch;
+  font-size: clamp(18px, 2.7cqw, 25px);
+  line-height: 1.35;
+}
+.ways {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(20px, 5cqw, 44px);
+  max-width: 490px;
+}
+.ways > a {
+  margin-top: 33px;
+}
+@container (max-width: 455px) {
+  .ways {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .ways > a {
+    margin-top: 0;
+  }
+}
+.demo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-paper);
+  font-size: 17px;
+  white-space: nowrap;
+}
+.demo::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  background: var(--color-lamp);
+  border-radius: 50%;
+  box-shadow: inset 1px 1px 1px #fff9, 0 0 0 2px var(--color-enamel-deep);
+}
+.signIn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 18px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
+
+.below {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding: 60px clamp(18px, 5vw, 60px) 28px;
+}
+/* The printed card every jukebox has behind its glass. */
+.card {
+  border-radius: 4px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  box-shadow: 0 3px 10px #0007;
+}
+.card > h2 {
+  padding: 12px clamp(18px, 3vw, 32px) 9px;
+  border-radius: 4px 4px 0 0;
+  background: var(--color-red);
+  color: #fff;
+  font-size: 25px;
+  font-weight: 600;
+}
+.columns {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 20px clamp(28px, 5vw, 72px);
+  padding: 26px clamp(18px, 3vw, 32px) 32px;
+}
+.steps {
+  counter-reset: step;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.steps li {
+  position: relative;
+  padding-left: 58px;
+  counter-increment: step;
+}
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 2px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 34px;
+  border-radius: var(--radius-key);
+  background: #fffdf6;
+  font-family: var(--font-strip);
+  font-size: 21px;
+  font-weight: 700;
+  box-shadow: 0 3px 0 #a79f8a, 0 0 0 1px #c9c1aa;
+}
+.steps h3,
+.rules h3 {
+  font-size: 21px;
+  font-weight: 600;
+}
+.steps p,
+.rules li {
+  font-size: 18px;
+  line-height: 1.4;
+}
+.rules {
+  padding-left: clamp(0px, 3vw, 36px);
+  border-left: 1px solid #c9c1aa;
+}
+.rules ul {
+  margin-top: 8px;
+}
+.rules li {
+  padding-block: 7px;
+  border-bottom: 1px solid #d8cfb6;
+}
+.rules li:last-child {
+  border-bottom: 0;
+}
+@media (max-width: 860px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+  .rules {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+@media (max-width: 359px) {
+  .demo {
+    font-size: 15px;
+  }
+  .demo::before {
+    display: none;
+  }
+}
