@@ -81,7 +81,7 @@ Browser tests use made-up songs and a player that only keeps time, so they never
 
 Use the [release checklist](docs/release-checklist.md) to verify the configuration, then try a full session with a laptop and three phones.
 
-- **Two addresses on one domain**, such as `example.com` for the web app and `api.example.com` for the server, both over HTTPS. Set `COOKIE_DOMAIN=example.com` so the login works on both.
+- **HTTPS addresses.** For a web app on Vercel and an API on Render with unrelated domains, leave `COOKIE_DOMAIN` unset. Set the server's `WEB_URL` to the web origin and `SERVER_URL` to the API origin. The server uses a secure partitioned cookie on separate HTTPS hosts. For browsers that block these cookies, use a shared site such as `example.com` and `api.example.com` with `COOKIE_DOMAIN=example.com`.
 - **One server, not several.** It keeps each space's clock in memory. After a restart, spaces carry on from the database.
 - **Build-time settings.** Set `NEXT_PUBLIC_SERVER_URL` and `NEXT_PUBLIC_WEB_URL` before building the web app. All `NEXT_PUBLIC_` settings are visible in the browser.
 - **Behind a proxy**, set `TRUST_PROXY` to the number of trusted hops and limit direct access to the server port. Only the proxy should be able to forward a client address.

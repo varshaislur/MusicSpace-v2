@@ -8,10 +8,18 @@ import { ActionForm } from '@/components/ActionForm.tsx'
 import { Agreement } from '@/components/Agreement.tsx'
 import { Field } from '@/components/Field.tsx'
 import { KeyLink } from '@/components/Key.tsx'
+import { RequestError } from '@/lib/request.ts'
 import { authApi, safeNext } from './auth-api.ts'
 
 const link = 'underline underline-offset-4'
 const passwordLimits = { minLength: LIMITS.passwordMin, maxLength: LIMITS.passwordMax }
+
+async function confirmSession() {
+  const person = await authApi.whoAmI()
+  if (!person || person.isGuest) {
+    throw new RequestError('missing-session', 'We could not confirm your session. Check that cookies are allowed for MusicSpace and try signing in again.')
+  }
+}
 
 export function SignInForm() {
   const router = useRouter()
@@ -22,6 +30,7 @@ export function SignInForm() {
       busy="Signing in"
       onSubmit={async ({ email = '', password = '' }) => {
         await authApi.signIn(email, password)
+        await confirmSession()
         router.push(safeNext(next))
       }}
       after={
@@ -50,6 +59,7 @@ export function RegisterForm() {
       busy="Creating your account"
       onSubmit={async ({ name = '', email = '', password = '' }) => {
         await authApi.register(name.trim(), email, password)
+        await confirmSession()
         router.push(safeNext(next))
       }}
       after={

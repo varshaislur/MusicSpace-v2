@@ -20,6 +20,11 @@ interface Dependencies {
 }
 
 export function createAuth({ config, db, mailer, logger, beforeAccountDeleted, linkGuest }: Dependencies) {
+  const web = new URL(config.webOrigin)
+  const api = new URL(config.SERVER_URL)
+  // Separate HTTPS hosts without a shared cookie domain may be on different sites.
+  // Partition the API cookie by top-level site for both fetch and Socket.IO.
+  const partitionSession = !config.COOKIE_DOMAIN && web.protocol === 'https:' && api.protocol === 'https:' && web.hostname !== api.hostname
   return betterAuth({
     appName: 'MusicSpace',
     baseURL: config.SERVER_URL,
@@ -55,6 +60,9 @@ export function createAuth({ config, db, mailer, logger, beforeAccountDeleted, l
     },
     advanced: {
       cookiePrefix: 'musicspace',
+      ...(partitionSession && {
+        defaultCookieAttributes: { sameSite: 'none' as const, secure: true, httpOnly: true, partitioned: true },
+      }),
       ipAddress: { ipAddressHeaders: [CLIENT_ADDRESS_HEADER] },
       ...(config.COOKIE_DOMAIN && { crossSubDomainCookies: { enabled: true, domain: config.COOKIE_DOMAIN } }),
     },
