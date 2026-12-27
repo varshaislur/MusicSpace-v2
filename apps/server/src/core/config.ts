@@ -34,7 +34,21 @@ export type Config = z.infer<typeof schema> & { webOrigin: string }
 
 /** Reads the settings once, at the start, and stops with a readable list if any are wrong. */
 export function loadConfig(env: Record<string, string | undefined> = process.env): Config {
-  const result = schema.safeParse(env)
+  // Render terminates TLS before forwarding HTTP to the server. Better Auth
+  // needs the public HTTPS URL for secure cookies and password reset links.
+  const publicUrl = env.RENDER_EXTERNAL_URL
+  const serverUrl = publicUrl?.startsWith('https://') && !env.SERVER_URL?.startsWith('https://')
+    ? publicUrl
+    : env.SERVER_URL
+  const result = schema.safeParse({ ...env, SERVER_URL: serverUrl })
   if (!result.success) throw new Error(`These settings need fixing:\n${z.prettifyError(result.error)}`)
-  return { ...result.data, webOrigin: new URL(result.data.WEB_URL).origin }
+  const web = new URL(result.data.WEB_URL)
+  const api = new URL(result.data.SERVER_URL)
+  const domain = result.data.COOKIE_DOMAIN?.toLowerCase().replace(/^\./, '')
+  // A browser rejects the entire cookie if Domain doesn't match the issuer.
+  // Only enable sharing for an explicit common parent of both hosts.
+  const shared = domain?.includes('.') && [web, api].every(
+    ({ hostname }) => hostname === domain || hostname.endsWith(`.${domain}`),
+  )
+  return { ...result.data, COOKIE_DOMAIN: shared ? domain : undefined, webOrigin: web.origin }
 }
